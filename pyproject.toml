@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "temporal-langgraph-starter"
+version = "0.1.0"
+description = "A minimal starter that splits Temporal durability from LangGraph local control flow."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "anthropic>=0.96.0",
+  "google-genai>=1.13.0",
+  "langgraph>=0.2.56",
+  "openai>=1.78.0",
+  "pydantic>=2.11.0",
+  "python-dotenv>=1.1.0",
+  "temporalio>=1.11.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+  "pytest-asyncio>=1.0.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
